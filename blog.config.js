@@ -17,7 +17,7 @@ const BLOG = {
 
   AUTHOR: process.env.NEXT_PUBLIC_AUTHOR || '可夫小子', // 您的昵称 例如 tangly1024
   BIO: process.env.NEXT_PUBLIC_BIO || 'AI 工具实测与一人公司折腾记录：教程、副业和我正在做的产品', // 作者简介
-  LINK: process.env.NEXT_PUBLIC_LINK || 'https://koffuxu.com', // 网站地址
+  LINK: process.env.NEXT_PUBLIC_LINK || 'https://www.koffuxu.com', // 网站地址
   KEYWORDS: process.env.NEXT_PUBLIC_KEYWORD || 'AI工具,AI教程,一人公司,可夫小子,副业实录', // 网站关键词 英文逗号隔开
   BLOG_FAVICON: process.env.NEXT_PUBLIC_FAVICON || '/favicon.ico', // blog favicon 配置, 默认使用 /public/favicon.ico，支持在线图片，如 https://img.imesong.com/favicon.png
   BEI_AN: process.env.NEXT_PUBLIC_BEI_AN || '', // 备案号 闽ICP备XXXXXX
