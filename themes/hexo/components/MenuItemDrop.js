@@ -21,7 +21,8 @@ export const MenuItemDrop = ({ link }) => {
         <SmartLink
           href={link?.href}
           target={link?.target}
-          className=' menu-link pl-2 pr-4 no-underline tracking-widest pb-1'>
+          aria-current={link.active ? 'page' : undefined}
+          className={`menu-link px-2.5 no-underline whitespace-nowrap pb-1 ${link.active ? 'font-semibold border-b-2 border-indigo-500' : ''}`}>
           {link?.icon && <i className={link?.icon} />} {link?.name}
           {hasSubMenu && <i className='px-2 fa fa-angle-down'></i>}
         </SmartLink>
@@ -29,7 +30,7 @@ export const MenuItemDrop = ({ link }) => {
 
       {hasSubMenu && (
         <>
-          <div className='cursor-pointer menu-link pl-2 pr-4 no-underline tracking-widest pb-1 relative'>
+          <div className='cursor-pointer menu-link px-2.5 no-underline whitespace-nowrap pb-1 relative'>
             {link?.icon && <i className={link?.icon} />} {link?.name}
             <i
               className={`px-2 fa fa-angle-down duration-300  ${show ? 'rotate-180' : 'rotate-0'}`}></i>

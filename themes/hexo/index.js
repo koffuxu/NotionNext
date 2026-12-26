@@ -20,6 +20,7 @@ import BlogPostListScroll from './components/BlogPostListScroll'
 import ButtonJumpToComment from './components/ButtonJumpToComment'
 import ButtonRandomPostMini from './components/ButtonRandomPostMini'
 import Card from './components/Card'
+import { getCategoryLinks } from './components/CategoryNav'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -63,6 +64,8 @@ const LayoutBase = props => {
     <Hero {...props} />
   ) : null
 
+  const hasHero = Boolean(headerSlot && !(post && fullWidth))
+  const hasCategories = getCategoryLinks(props.categoryOptions).length > 0
   const drawerRight = useRef(null)
   const tocRef = isBrowser ? document.getElementById('article-wrapper') : null
 
@@ -94,7 +97,7 @@ const LayoutBase = props => {
         <Style />
 
         {/* 顶部导航 */}
-        <Header {...props} />
+        <Header {...props} hasHero={hasHero} />
 
         {/* 顶部嵌入 */}
         <Transition
@@ -113,7 +116,7 @@ const LayoutBase = props => {
         {/* 主区块 */}
         <main
           id='wrapper'
-          className={`${siteConfig('HEXO_HOME_BANNER_ENABLE', null, CONFIG) ? '' : 'pt-16'} bg-hexo-background-gray dark:bg-black w-full py-8 md:px-8 lg:px-24 min-h-screen relative`}>
+          className={`${hasHero ? 'pt-8' : hasCategories ? 'pt-24 xl:pt-16' : 'pt-16'} bg-hexo-background-gray dark:bg-black w-full pb-8 md:px-8 lg:px-24 min-h-screen relative`}>
           <div
             id='container-inner'
             className={
@@ -165,12 +168,12 @@ const LayoutBase = props => {
 
 /**
  * 首页
- * 是一个博客列表，嵌入一个Hero大图
+ * 首页直接展示博客列表，欢迎大图可选
  * @param {*} props
  * @returns
  */
 const LayoutIndex = props => {
-  return <LayoutPostList {...props} className='pt-8' />
+  return <LayoutPostList {...props} isHome />
 }
 
 /**
@@ -180,7 +183,7 @@ const LayoutIndex = props => {
  */
 const LayoutPostList = props => {
   return (
-    <div className='pt-8'>
+    <div className={props.isHome ? 'pt-3' : 'pt-8'}>
       <SlotBar {...props} />
       {siteConfig('POST_LIST_STYLE') === 'page' ? (
         <BlogPostListPage {...props} />

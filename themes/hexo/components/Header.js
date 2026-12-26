@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import CONFIG from '../config'
 import ButtonRandomPost from './ButtonRandomPost'
 import CategoryGroup from './CategoryGroup'
+import CategoryNav, { getCategoryLinks } from './CategoryNav'
 import Logo from './Logo'
 import { MenuListTop } from './MenuListTop'
 import SearchButton from './SearchButton'
@@ -24,7 +25,8 @@ let windowTop = 0
  */
 const Header = props => {
   const searchDrawer = useRef()
-  const { tags, currentTag, categories, currentCategory } = props
+  const { tags, currentTag, categories, currentCategory, categoryOptions, category, hasHero } = props
+  const categoryLinks = getCategoryLinks(categoryOptions, category || currentCategory)
   const { locale } = useGlobal()
   const router = useRouter()
   const [isOpen, changeShow] = useState(false)
@@ -88,10 +90,10 @@ const Header = props => {
         scrollS < 5 ||
         (header && scrollS <= header.clientHeight + 100)
       if (!showNav) {
-        nav && nav.classList.replace('top-0', '-top-20')
+        nav && nav.classList.replace('translate-y-0', '-translate-y-full')
         windowTop = scrollS
       } else {
-        nav && nav.classList.replace('-top-20', 'top-0')
+        nav && nav.classList.replace('-translate-y-full', 'translate-y-0')
         windowTop = scrollS
       }
     }, throttleMs)
@@ -151,7 +153,7 @@ const Header = props => {
         id='sticky-nav'
         style={{ backdropFilter: 'blur(3px)' }}
         className={
-          'top-0 duration-300 transition-all  shadow-none fixed bg-none dark:bg-hexo-black-gray dark:text-gray-200 text-black w-full z-20 transform border-transparent dark:border-transparent'
+          `top-0 translate-y-0 duration-300 transition-all fixed dark:text-gray-200 w-full z-20 transform dark:border-transparent ${hasHero ? 'bg-none border-transparent shadow-none text-white transparent' : 'bg-white dark:bg-hexo-black-gray border drop-shadow-md text-black'}`
         }>
         <div className='w-full flex justify-between items-center px-4 py-2'>
           <div className='flex'>
@@ -160,13 +162,13 @@ const Header = props => {
 
           {/* 右侧功能 */}
           <div className='mr-1 flex justify-end items-center '>
-            <div className='hidden lg:flex'>
+            <div className='hidden xl:flex'>
               {' '}
               <MenuListTop {...props} />
             </div>
             <div
               onClick={toggleMenuOpen}
-              className='w-8 justify-center items-center h-8 cursor-pointer flex lg:hidden'>
+              className='w-8 justify-center items-center h-8 cursor-pointer flex xl:hidden'>
               {isOpen ? (
                 <i className='fas fa-times' />
               ) : (
@@ -177,6 +179,7 @@ const Header = props => {
             {showRandomButton && <ButtonRandomPost {...props} />}
           </div>
         </div>
+        <CategoryNav links={categoryLinks} />
       </div>
 
       {/* 折叠侧边栏 */}

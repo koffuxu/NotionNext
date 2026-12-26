@@ -3,9 +3,10 @@ import { useGlobal } from '@/lib/global'
 import CONFIG from '../config'
 import { MenuItemDrop } from './MenuItemDrop'
 import { withKnowledgeBaseMenu } from './KnowledgeBaseEntry'
+import { getCategoryLinks, withCategoryLinks } from './CategoryNav'
 
 export const MenuListTop = props => {
-  const { customNav, customMenu } = props
+  const { customNav, customMenu, categoryOptions, category, currentCategory } = props
   const { locale } = useGlobal()
 
   let links = [
@@ -49,6 +50,7 @@ export const MenuListTop = props => {
     links = customMenu
   }
 
+  links = withCategoryLinks(links, getCategoryLinks(categoryOptions, category || currentCategory))
   links = withKnowledgeBaseMenu(links, 'nav_desktop')
 
   if (!links || links.length === 0) {
@@ -58,8 +60,9 @@ export const MenuListTop = props => {
   return (
     <>
       <nav
-        id='nav-mobile'
-        className='leading-8 justify-center font-light w-full flex'>
+        id='nav-desktop'
+        aria-label='顶部导航'
+        className='leading-8 justify-center font-light w-full flex items-center whitespace-nowrap'>
         {links?.map(
           (link, index) =>
             link && link.show && <MenuItemDrop key={index} link={link} />
