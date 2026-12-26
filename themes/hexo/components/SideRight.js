@@ -2,6 +2,7 @@ import Live2D from '@/components/Live2D'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import dynamic from 'next/dynamic'
+import { useRouter } from 'next/router'
 import CONFIG from '../config'
 import { AnalyticsCard } from './AnalyticsCard'
 import Announcement from './Announcement'
@@ -9,6 +10,7 @@ import Card from './Card'
 import Catalog from './Catalog'
 import CategoryGroup from './CategoryGroup'
 import { InfoCard } from './InfoCard'
+import KnowledgeBaseEntry from './KnowledgeBaseEntry'
 import LatestPostsGroup from './LatestPostsGroup'
 import TagGroups from './TagGroups'
 
@@ -47,6 +49,7 @@ export default function SideRight(props) {
   } = props
 
   const { locale } = useGlobal()
+  const router = useRouter()
 
   // 文章全屏处理
   if (post && post?.fullWidth) {
@@ -65,6 +68,7 @@ export default function SideRight(props) {
         )}
 
         <InfoCard {...props} />
+        {!post && router.pathname === '/' && <KnowledgeBaseEntry placement="sidebar" />}
         {siteConfig('HEXO_WIDGET_ANALYTICS', null, CONFIG) && (
           <AnalyticsCard {...props} />
         )}

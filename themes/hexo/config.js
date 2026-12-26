@@ -30,6 +30,9 @@ const CONFIG = {
   HEXO_POST_LIST_PREVIEW: false, // 读取文章预览
   HEXO_POST_LIST_IMG_CROSSOVER: false, // 博客列表图片左右交错开关：false=封面统一在右侧、格式一致（默认）；true=奇偶篇左右错开
 
+  HEXO_KNOWLEDGE_BASE_ENABLE: true, // 博客引流入口
+  HEXO_KNOWLEDGE_BASE_PRELAUNCH: true, // 预上线期间明确提示访问授权
+
   HEXO_ARTICLE_ADJACENT: true, // 显示上一篇下一篇文章推荐
   HEXO_ARTICLE_COPYRIGHT: true, // 显示文章版权声明
   HEXO_ARTICLE_NOT_BY_AI: false, // 显示非AI写作

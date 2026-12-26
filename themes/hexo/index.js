@@ -23,6 +23,7 @@ import Card from './components/Card'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import KnowledgeBaseEntry from './components/KnowledgeBaseEntry'
 import PostHero from './components/PostHero'
 import RightFloatArea from './components/RightFloatArea'
 import SearchNav from './components/SearchNav'
@@ -303,6 +304,7 @@ const LayoutSlug = props => {
               <ShareBar post={post} />
               {post?.type === 'Post' && (
                 <>
+                  <KnowledgeBaseEntry placement="article_footer" />
                   <ArticleCopyright {...props} />
                   <ArticleRecommend {...props} />
                   <ArticleAdjacent {...props} />

@@ -2,6 +2,7 @@ import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import CONFIG from '../config'
 import { MenuItemDrop } from './MenuItemDrop'
+import { withKnowledgeBaseMenu } from './KnowledgeBaseEntry'
 
 export const MenuListTop = props => {
   const { customNav, customMenu } = props
@@ -47,6 +48,8 @@ export const MenuListTop = props => {
   if (siteConfig('CUSTOM_MENU')) {
     links = customMenu
   }
+
+  links = withKnowledgeBaseMenu(links, 'nav_desktop')
 
   if (!links || links.length === 0) {
     return null
