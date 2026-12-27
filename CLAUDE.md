@@ -101,6 +101,7 @@ Vercel Dashboard → 项目 → Deployments → Redeploy → **取消勾选 "Use
 
 ## 已知问题与注意事项
 
+- 右侧栏“最新发布”按原始发布日期（Notion date，缺失时回退创建时间）降序，显示发布日期；编辑、迁移属性不改变其顺序。
 - ISR 日志中 `vercelCache: "STALE"` 是正常现象，不代表数据未更新
 - 侧边栏组件顺序在 `SideRight.js` 中硬编码，只能改代码
 - 不蒜子访问统计会设置第三方 Cookie，导致 Lighthouse Best Practices 扣分，可替换为 Umami
