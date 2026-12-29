@@ -71,7 +71,6 @@ export default function KnowledgeBaseEntry({ placement = 'sidebar' }) {
           className='inline-flex items-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'>
           {prelaunch ? '进入知识库' : '免费探索'} <span className='ml-2' aria-hidden='true'>→</span>
         </a>
-        {prelaunch && <span className='text-xs text-gray-500 dark:text-gray-400'>测试期间需访问授权</span>}
       </div>
     </aside>
   )
