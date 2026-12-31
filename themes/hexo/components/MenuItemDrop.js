@@ -22,7 +22,8 @@ export const MenuItemDrop = ({ link }) => {
           href={link?.href}
           target={link?.target}
           aria-current={link.active ? 'page' : undefined}
-          className={`menu-link px-2.5 no-underline whitespace-nowrap pb-1 ${link.active ? 'font-semibold border-b-2 border-indigo-500' : ''}`}>
+          {...link.eventProps}
+          className={`menu-link px-2.5 no-underline whitespace-nowrap pb-1 ${link.knowledgeBase ? 'font-semibold text-indigo-600 dark:text-indigo-300' : ''} ${link.active ? 'font-semibold border-b-2 border-indigo-500' : ''}`}>
           {link?.icon && <i className={link?.icon} />} {link?.name}
           {hasSubMenu && <i className='px-2 fa fa-angle-down'></i>}
         </SmartLink>

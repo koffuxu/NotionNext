@@ -10,6 +10,7 @@ import CategoryGroup from './CategoryGroup'
 import CategoryNav, { getCategoryLinks } from './CategoryNav'
 import Logo from './Logo'
 import { MenuListTop } from './MenuListTop'
+import { KnowledgeBaseMobileLink } from './KnowledgeBaseEntry'
 import SearchButton from './SearchButton'
 import SearchDrawer from './SearchDrawer'
 import SideBar from './SideBar'
@@ -166,6 +167,7 @@ const Header = props => {
               {' '}
               <MenuListTop {...props} />
             </div>
+            <KnowledgeBaseMobileLink articleSlug={props.post?.type === 'Post' ? props.post.slug : undefined} />
             <div
               onClick={toggleMenuOpen}
               className='w-8 justify-center items-center h-8 cursor-pointer flex xl:hidden'>

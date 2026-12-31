@@ -35,6 +35,7 @@ export const MenuItemCollapse = props => {
           <SmartLink
             href={link?.href}
             target={link?.target}
+            {...link.eventProps}
             className=' font-extralight flex justify-between pl-2 pr-4 dark:text-gray-200 no-underline tracking-widest pb-1'>
             <span className=' transition-all items-center duration-200'>
               {link?.icon && <i className={link.icon + ' mr-4'} />}

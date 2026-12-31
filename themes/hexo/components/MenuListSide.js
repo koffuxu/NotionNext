@@ -54,7 +54,7 @@ export const MenuListSide = props => {
     links = customMenu
   }
 
-  links = withKnowledgeBaseMenu(links, 'nav_mobile')
+  links = withKnowledgeBaseMenu(links, 'nav_mobile', props.post?.type === 'Post' ? props.post.slug : undefined)
 
   if (!links || links.length === 0) {
     return null

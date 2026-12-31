@@ -51,7 +51,7 @@ export const MenuListTop = props => {
   }
 
   links = withCategoryLinks(links, getCategoryLinks(categoryOptions, category || currentCategory))
-  links = withKnowledgeBaseMenu(links, 'nav_desktop')
+  links = withKnowledgeBaseMenu(links, 'nav_desktop', props.post?.type === 'Post' ? props.post.slug : undefined)
 
   if (!links || links.length === 0) {
     return null

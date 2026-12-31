@@ -67,8 +67,8 @@ export default function SideRight(props) {
           </Card>
         )}
 
+        {!post && router.pathname === '/' && <div className='hidden lg:block'><KnowledgeBaseEntry placement='sidebar' /></div>}
         <InfoCard {...props} />
-        {!post && router.pathname === '/' && <KnowledgeBaseEntry placement="sidebar" />}
         {siteConfig('HEXO_WIDGET_ANALYTICS', null, CONFIG) && (
           <AnalyticsCard {...props} />
         )}
